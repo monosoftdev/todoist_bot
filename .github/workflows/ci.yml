@@ -24,6 +24,11 @@ jobs:
       - run: mix format --check-formatted && mix test
         env:
           MIX_ENV: test
+      - name: Offline fresh-VM authentication persistence
+        run: |
+          export AUTH_PROBE_DIR="$(mktemp -d)"
+          mix run --no-start scripts/auth_persistence_probe.exs seed
+          mix run --no-start scripts/auth_persistence_probe.exs verify
       - run: mix deps.get --only prod && mix release --overwrite
         env:
           MIX_ENV: prod
