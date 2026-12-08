@@ -21,6 +21,7 @@ defmodule TodoistBot.Todoist.API do
     ]
     |> Req.new()
     |> @adapter.request()
+    |> then_observe("oauth_exchange")
   end
 
   def new(access_token, options \\ []) do
@@ -42,5 +43,12 @@ defmodule TodoistBot.Todoist.API do
     access_token
     |> new([url: url] ++ options)
     |> @adapter.request()
+    |> then_observe(endpoint(url))
   end
+
+  defp then_observe(result, endpoint), do: TodoistBot.AuthDiagnostics.observe(endpoint, result)
+
+  defp endpoint("api/v1/sync"), do: "sync"
+  defp endpoint("api/v1/uploads"), do: "uploads"
+  defp endpoint(_), do: nil
 end

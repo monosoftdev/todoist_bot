@@ -1,0 +1,15 @@
+# Approved diagnostic deployment — t_efb59050
+
+Daniel explicitly approved a narrowly scoped reviewed diagnostic deployment, including the already-approved identity correction, without a GitHub Actions gate. He already authorized again: preserve that grant. The live read-only snapshot on Dec8 shows the original Oct24 row, updated 2026-12-08T06:23:18Z, access credential present, auth code absent. updated_at is not an independently recorded issuance time. No provider probe, task creation, logout, revoke, refresh, schema change, or config change is authorized here.
+
+## Change
+Add structured diagnostics at the existing Todoist request boundary. Fixed endpoint labels only (oauth_exchange, sync, uploads); log successful exchange expires_in as bounded integer or null and refresh_token_present as boolean. Log endpoint, status, allowlisted machine error code (unknown otherwise), and UTC time on API responses. Do not log request/response objects, headers, bodies, tokens, codes, task content, URLs, query strings or arbitrary provider error text. Transport failures log only a fixed event, no exception. No authentication behavior or retry change. Current token's next normal API response can be observed but cannot reveal its discarded exchange metadata. No request is generated solely for diagnostics.
+
+## Validation and deployment
+Exercise both legacy and expiring synthetic exchanges, malformed/provider-controlled fields, 401/403/normal/transport responses, and unchanged exact return values. Run full suite and formatter; independent adversarial review before deployment. Publish on existing PR3 branch. Deploy only exact reviewed committed bytes via scoped Railway access, not master merge. Verify runtime source identity and release diagnostics using harmless synthetic metadata (no provider call), health, and before/after credential presence/timestamp. Do not send /about into Telegram: verify actual deployed command definition instead.
+
+## Rollback
+Baseline production deployment 45c1e634-3be9-48d4-92cc-4342ac6e9327, SHA bbe7fcd1c7ba1eeb5c8ea764046333d5123ae8c5. Code-only diagnostics add no migrations or state. On failed readiness or diagnostic regression, redeploy exact baseline tracked archive to same service/environment (or Railway rollback to the retained baseline deployment after confirming API semantics). Keep /data volume and DB untouched. Never restore database or revoke authorization for code rollback. Retain deployment identifier and exact source manifest in local evidence. Monitoring is read-only log polling, not health polling/keepalive or synthetic work; bounded and deduplicated.
+
+## Proof boundary
+This instrumentation is not an auth repair. It can capture future provider status and future normal-consent exchange metadata. Existing grant mode/expiry remains unknown unless owner app metadata establishes it. Preserve current grant and observe normal usage first. If the next failure still lacks exchange metadata, one normal consent after diagnostics can establish mode; do not force it preemptively. Exact historical incident attribution is not yet proven.
