@@ -25,7 +25,7 @@ defmodule TodoistBot.Commands do
       %{request: %{text: "/about", is_command: true}} ->
         interaction
         |> Interaction.put_resp_text(
-          "*Telegram for Todoist* is a simple bot for adding Inbox tasks through Telegram. This bot is created by @martosaur and is not created by, affiliated with, or supported by Doist. If you want to contribute please see [this repo](https://github.com/martosaur/todoist_bot)"
+          "*Telegram for Todoist* adds Inbox tasks and attachments through Telegram. This fork is maintained by @dnkmp. [Fork repository](https://github.com/monosoftdev/todoist_bot)\n\nUpstream: created by @martosaur — [original repository](https://github.com/martosaur/todoist_bot).\n\nThis bot is not created by, affiliated with, or supported by Doist."
         )
         |> Interaction.put_resp_parse_mode_markdown()
         |> Interaction.put_resp_type(:message)
